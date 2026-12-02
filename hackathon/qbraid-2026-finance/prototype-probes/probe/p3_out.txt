@@ -1,0 +1,44 @@
+beta sign 1 match: True 1.1103318484497682e-16
+beta sign -1 match: False 0.5665261975894423
+
+## phase sweep: return prob P(0->0, t=2) exact numpy vs Trotter circuit (r=4, r=8)
+| theta | C4 exact | C4 r=4 | C4 r=8 | SG4 exact | SG4 r=4 |
+| 0.000 | 0.030 | 0.083 | 0.040 | 0.030 | 0.030 |
+| 0.262 | 0.014 | 0.272 | 0.084 | 0.030 | 0.030 |
+| 0.524 | 0.466 | 0.659 | 0.526 | 0.030 | 0.030 |
+| 0.785 | 0.905 | 0.830 | 0.886 | 0.030 | 0.030 |
+| 1.047 | 0.466 | 0.659 | 0.526 | 0.030 | 0.030 |
+| 1.309 | 0.014 | 0.272 | 0.084 | 0.030 | 0.030 |
+| 1.571 | 0.030 | 0.083 | 0.040 | 0.030 | 0.030 |
+
+C3 chirality P(0->1)-P(0->2) at t=1.2, exact vs r=3:
+  th=0.00: exact +0.000  circuit -0.177
+  th=0.52: exact -1.000  circuit -0.894
+  th=1.05: exact -0.000  circuit -0.177
+  th=1.57: exact +1.000  circuit +0.861
+  th=2.09: exact +0.000  circuit -0.177
+  th=2.62: exact -1.000  circuit -0.894
+  th=3.14: exact -0.000  circuit -0.177
+
+2-excitation C4 (V=0) exact vs circuit r=16 max|diff|: 0.05086328700204759
+
+## transpile cost (opt level 3), Trotter steps r; 2q gate count / depth
+| graph | n | edges | r | all-to-all 2q (cz) | heavy-hex IBM basis 2q/depth | grid(IQM-like) rx,ry,cz 2q/depth |
+| cycle | 4 | 4 | 2 | 16 | 25/99 | 16/65 |
+| cycle | 4 | 4 | 4 | 32 | 53/203 | 32/129 |
+| scatter-gather | 4 | 4 | 2 | 16 | 22/69 | 16/41 |
+| scatter-gather | 4 | 4 | 4 | 32 | 50/145 | 32/73 |
+| random ego m=1.5n | 4 | 6 | 2 | 24 | 31/126 | 31/109 |
+| random ego m=1.5n | 4 | 6 | 4 | 48 | 63/250 | 63/224 |
+| cycle | 6 | 6 | 2 | 24 | 48/167 | 24/97 |
+| cycle | 6 | 6 | 4 | 48 | 96/336 | 48/193 |
+| scatter-gather | 6 | 8 | 2 | 32 | 59/146 | 44/114 |
+| scatter-gather | 6 | 8 | 4 | 64 | 124/273 | 88/214 |
+| random ego m=1.5n | 6 | 9 | 2 | 36 | 55/148 | 51/145 |
+| random ego m=1.5n | 6 | 9 | 4 | 72 | 109/279 | 88/260 |
+| cycle | 8 | 8 | 2 | 32 | 44/185 | 32/129 |
+| cycle | 8 | 8 | 4 | 64 | 88/369 | 64/257 |
+| scatter-gather | 8 | 12 | 2 | 48 | 93/222 | 60/154 |
+| scatter-gather | 8 | 12 | 4 | 96 | 188/407 | 120/286 |
+| random ego m=1.5n | 8 | 12 | 2 | 48 | 94/207 | 69/162 |
+| random ego m=1.5n | 8 | 12 | 4 | 96 | 201/464 | 146/352 |

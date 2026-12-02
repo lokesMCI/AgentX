@@ -1,0 +1,21 @@
+RZ-sign check |circuit(r=64)-exact|: 0.0002888527809307151
+C4 {'exact_contrast': 0.9046285077143338, 'trotter_contrast': 0.9496705322239222, 'noisy_ps': [0.051, 0.018, 0.2, 0.649, 0.884, 0.652, 0.2, 0.018, 0.049], 'keep': 0.7686666666666667, 'cz': 26, 'depth': 69}
+SG4 {'exact_contrast': 6.83481049534862e-16, 'trotter_contrast': 2.220446049250313e-16, 'noisy_ps': [0.086, 0.086, 0.087, 0.086, 0.086, 0.086, 0.086, 0.086, 0.086], 'keep': 0.7803333333333333, 'cz': 26, 'depth': 49}
+C4det {'exact_contrast': 0.07799498827050311, 'trotter_contrast': 0.24405920898676292, 'noisy_ps': [0.678, 0.702, 0.75, 0.842, 0.884, 0.84, 0.764, 0.697, 0.679], 'keep': 0.7107777777777777, 'cz': 38, 'depth': 101}
+flux map stat over 288 graphs: mean attribution laundering-loop nodes 0.687 vs benign-loop nodes 0.300; laundering > benign in 74%
+job circuits (name, exact P00, Trotter-r2 P00, CZ on 4-ring plaquette, depth):
+  ('C4_th0', np.float64(0.03), np.float64(0.043), 26, 81)
+  ('C4_thpi8', np.float64(0.164), np.float64(0.191), 26, 81)
+  ('C4_thpi4', np.float64(0.905), np.float64(0.95), 26, 81)
+  ('C4_th3pi8', np.float64(0.164), np.float64(0.191), 26, 81)
+  ('C4_thpi2', np.float64(0.03), np.float64(0.043), 26, 64)
+  ('SG4_th0', np.float64(0.03), np.float64(0.088), 26, 54)
+  ('SG4_thpi8', np.float64(0.03), np.float64(0.088), 26, 54)
+  ('SG4_thpi4', np.float64(0.03), np.float64(0.088), 26, 54)
+  ('SG4_th3pi8', np.float64(0.03), np.float64(0.088), 26, 54)
+  ('SG4_thpi2', np.float64(0.03), np.float64(0.088), 26, 48)
+  ('C4det_th0', np.float64(0.907), np.float64(0.733), 38, 117)
+  ('C4det_thpi8', np.float64(0.856), np.float64(0.836), 38, 117)
+  ('C4det_thpi4', np.float64(0.933), np.float64(0.977), 38, 117)
+  ('C4det_th3pi8', np.float64(0.856), np.float64(0.836), 38, 117)
+  ('C4det_thpi2', np.float64(0.907), np.float64(0.733), 38, 91)
